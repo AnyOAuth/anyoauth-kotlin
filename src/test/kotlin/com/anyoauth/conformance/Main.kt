@@ -12,12 +12,20 @@ fun main() {
         val result: Any = when (input["action"]) {
             "pkceChallenge" -> client.pkceChallenge(string("codeVerifier"))
             "createTransaction" -> client.createTransaction().toJSON()
+            "createLoginAttempt" -> client.createLoginAttempt().toJSON()
             "authorizationUrl" -> client.authorizationUrl(string("provider"), string("redirectUri"), string("state"), string("codeChallenge"))
+            "createLoginURL" -> client.createLoginURL(string("provider"), string("redirectUri"), string("state"), string("codeChallenge"))
             "validateCallback" -> {
                 val expiry = p["expiresAt"] as? Number ?: throw SDKError("invalid_argument", "Expected integer expiry")
                 val v = expiry.toDouble()
                 if (!v.isFinite() || v % 1.0 != 0.0 || kotlin.math.abs(v) > 9007199254740991.0) throw SDKError("invalid_argument", "Expected integer expiry")
                 client.validateCallback(string("callbackUrl"), string("redirectUri"), string("state"), expiry.toLong())
+            }
+            "validateLoginCallback" -> {
+                val aliasExpiry = p["expiresAt"] as? Number ?: throw SDKError("invalid_argument", "Expected integer aliasExpiry")
+                val v = aliasExpiry.toDouble()
+                if (!v.isFinite() || v % 1.0 != 0.0 || kotlin.math.abs(v) > 9007199254740991.0) throw SDKError("invalid_argument", "Expected integer aliasExpiry")
+                client.validateLoginCallback(string("callbackUrl"), string("redirectUri"), string("state"), aliasExpiry.toLong())
             }
             else -> throw SDKError("unsupported_action", "Client SDK supports local helpers only")
         }

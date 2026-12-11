@@ -1,6 +1,6 @@
 plugins { kotlin("jvm") version "2.2.20"; `maven-publish` }
 group = "com.anyoauth"
-version = "0.1.0"
+version = "0.2.0"
 repositories { mavenCentral() }
 kotlin { jvmToolchain(17); compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8) } }
 java { withSourcesJar(); withJavadocJar() }
